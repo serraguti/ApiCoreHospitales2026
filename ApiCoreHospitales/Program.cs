@@ -26,9 +26,18 @@ if (app.Environment.IsDevelopment())
 app.MapOpenApi();
 app.MapScalarApiReference();
 app.UseHttpsRedirection();
+app.MapGet("/", context =>
+{
+    context.Response.Redirect("/scalar");
+    return Task.CompletedTask;
+});
 
 app.UseAuthorization();
-
+//app.UseSwaggerUI(options =>
+//{
+//    options.SwaggerEndpoint("/openapi/v1.json", "Api Examen Series");
+//    options.RoutePrefix = "";
+//});
 app.MapControllers();
 
 app.Run();
